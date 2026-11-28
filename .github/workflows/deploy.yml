@@ -2,7 +2,7 @@ name: Deploy site + Beds24 sync
 # Runs on every push, and every 15 minutes to refresh the Beds24 calendar.
 on:
   push:
-    branches: [main]
+    branches: [main, mod8-draft]
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
@@ -26,7 +26,10 @@ jobs:
       NEXT_PUBLIC_INQUIRY_MODE: whatsapp
       NEXT_PUBLIC_BEDS24_STATIC: "1"
     steps:
+      # Always build the live site from main, even when a draft push started this run.
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -41,6 +44,22 @@ jobs:
       - name: Custom domain file
         if: vars.CUSTOM_DOMAIN != ''
         run: echo "${{ vars.CUSTOM_DOMAIN }}" > out/CNAME
+      # mod8 editor draft: built under /_draft/ for the preview. A broken draft never blocks the live site.
+      - name: Build mod8 draft preview
+        id: draft
+        continue-on-error: true
+        run: |
+          git ls-remote --exit-code --heads origin mod8-draft || { echo "no draft"; exit 0; }
+          git fetch -q origin mod8-draft
+          git worktree add -q ../draft FETCH_HEAD
+          ln -s "$PWD/node_modules" ../draft/node_modules && cp -r public/live ../draft/public/ 2>/dev/null || true
+          cd ../draft
+          BASE_PATH=/_draft npm run build
+          BASE_PATH=/_draft node scripts/prefix-assets.mjs
+          rm -rf ../koora-out-draft && mv out ../koora-out-draft
+          cd "$GITHUB_WORKSPACE" && mv ../koora-out-draft out/_draft
+          echo "built" > out/_draft/mod8-draft.txt
+          git -C ../draft rev-parse HEAD >> out/_draft/mod8-draft.txt
       - run: touch out/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
