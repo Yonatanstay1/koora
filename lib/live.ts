@@ -5,6 +5,9 @@ const BASE = process.env.NEXT_PUBLIC_BEDS24_API || "/api/beds24";
 // Static mode (GitHub hosting): a scheduled job writes /live/<villa>.json every 15 minutes.
 const STATIC = process.env.NEXT_PUBLIC_BEDS24_STATIC === "1";
 const SITE_BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
+// The mod8 demo copy has no sync of its own: it reads the real site's files.
+const LIVE_BASE = process.env.NEXT_PUBLIC_LIVE_BASE || SITE_BASE;
+const MAX_AGE_HOURS = process.env.NEXT_PUBLIC_DEMO === "1" ? 24 : 6;
 
 interface LiveFile {
   updated: string;
@@ -23,11 +26,11 @@ function liveFile(villa: string) {
         const ctrl = new AbortController();
         const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
         try {
-          const res = await fetch(`${SITE_BASE}/live/${villa}.json`, { signal: ctrl.signal, cache: "no-cache" });
+          const res = await fetch(`${LIVE_BASE}/live/${villa}.json`, { signal: ctrl.signal, cache: "no-cache" });
           if (!res.ok) return null;
           const body = (await res.json()) as LiveFile;
-          // Older than 6 hours = the sync stopped. Do not show a stale calendar.
-          if (!body.updated || Date.now() - Date.parse(body.updated) > 6 * 3600e3) return null;
+          // Older than 6 hours (24 on the demo) = the sync stopped. Do not show a stale calendar.
+          if (!body.updated || Date.now() - Date.parse(body.updated) > MAX_AGE_HOURS * 3600e3) return null;
           return body;
         } catch {
           return null;

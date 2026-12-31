@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useState } from "react";
 import type { Villa } from "@/data/villas";
 import { fetchFreeNights, niceDate, rangeIsFree, refreshLive } from "@/lib/live";
-import { newReference, requestText, sendRequest, whatsappLink, type StayRequest } from "@/lib/request";
+import { DEMO, newReference, requestText, sendRequest, whatsappLink, type StayRequest } from "@/lib/request";
 import Icon from "./Icon";
 
 // Step 2 of "Request to book": the guest's details. No card, no payment.
@@ -55,10 +55,11 @@ export default function RequestForm({
     return (
       <div role="status" className="mt-6">
         <Icon name="check" className="h-9 w-9 text-clay" />
-        <h3 className="mt-3 font-display text-3xl leading-tight">Request sent.</h3>
+        <h3 className="mt-3 font-display text-3xl leading-tight">{DEMO ? "Demo: nothing was sent." : "Request sent."}</h3>
         <p className="mt-3 text-sm leading-6 text-muted">
-          Thank you, {sent.name.split(" ")[0]}. Our team is checking these dates with the home now and will
-          contact you by email or WhatsApp, usually within a few hours.
+          {DEMO
+            ? "This is a demo copy of the website. On the real site this request goes to the Koora office."
+            : `Thank you, ${sent.name.split(" ")[0]}. Our team is checking these dates with the home now and will contact you by email or WhatsApp, usually within a few hours.`}
         </p>
         <div className="mt-5">{summary}</div>
         <p className="mt-4 text-sm leading-6">
@@ -67,9 +68,11 @@ export default function RequestForm({
         <p className="mt-2 text-xs leading-5 text-muted">
           This is a request, not a confirmed booking yet. Nothing has been charged.
         </p>
-        <a href={whatsappLink(requestText(sent))} target="_blank" rel="noopener noreferrer" className="btn-ghost mt-5 w-full">
-          Message us on WhatsApp
-        </a>
+        {!DEMO && (
+          <a href={whatsappLink(requestText(sent))} target="_blank" rel="noopener noreferrer" className="btn-ghost mt-5 w-full">
+            Message us on WhatsApp
+          </a>
+        )}
       </div>
     );
 

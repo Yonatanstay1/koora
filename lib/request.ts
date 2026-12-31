@@ -47,8 +47,12 @@ export function whatsappLink(text: string) {
   return `https://wa.me/${CONTACT.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(text)}`;
 }
 
+// Demo copy: the form works on screen but nothing is sent to the office.
+export const DEMO = process.env.NEXT_PUBLIC_DEMO === "1";
+
 // true = the office inbox received it.
 export async function sendRequest(r: StayRequest): Promise<boolean> {
+  if (DEMO) return true;
   try {
     const res = await fetch(`https://formsubmit.co/ajax/${REQUEST_INBOX}`, {
       method: "POST",
