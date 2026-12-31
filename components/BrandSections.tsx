@@ -51,7 +51,7 @@ export function ServiceSection({
             sizes="(max-width: 1024px) 100vw, 50vw"
             className="object-cover"
           />
-          <span className="absolute bottom-6 left-6 bg-black/70 px-3 py-2 text-[10px] uppercase tracking-widest text-white">
+          <span className="absolute bottom-6 left-6 bg-black/70 px-3 py-2 text-xs uppercase tracking-widest text-white">
             {development
               ? "Architecture in the Koora collection"
               : "Care in every detail"}
@@ -84,7 +84,7 @@ export function ServiceSection({
               : "A home deserves attention long after the guests arrive. We bring hospitality, operations and property care together, with a team rooted in Santa Teresa."}
           </p>
           <p
-            className={`mt-7 border-t pt-5 text-[11px] uppercase leading-7 tracking-wide ${development ? "border-line" : "border-white/20"}`}
+            className={`mt-7 border-t pt-5 text-xs uppercase leading-7 tracking-wide ${development ? "border-line" : "border-white/20"}`}
           >
             {development
               ? "Development · Construction · Project Management · Interiors"
@@ -129,7 +129,7 @@ export function WhyKoora() {
               sizes="(max-width: 1024px) 100vw, 40vw"
               className="object-cover"
             />
-            <span className="absolute bottom-5 left-5 bg-black/70 px-3 py-2 text-[10px] uppercase tracking-widest text-white">
+            <span className="absolute bottom-5 left-5 bg-black/70 px-3 py-2 text-xs uppercase tracking-widest text-white">
               Santa Teresa · Costa Rica
             </span>
           </div>
@@ -156,7 +156,7 @@ export function WhyKoora() {
     </section>
   );
 }
-export function DestinationSection() {
+export function DestinationSection({ here = false }: { here?: boolean }) {
   return (
     <section className="container-koora py-20 lg:py-28" id="locations">
       <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
@@ -164,9 +164,11 @@ export function DestinationSection() {
           <p className="eyebrow">One coastline. Your own rhythm.</p>
           <h2 className="section-title mt-5">Pick your pace.</h2>
         </div>
-        <Link className="text-link" href="/destination">
-          Explore the destination ↗
-        </Link>
+        {!here && (
+          <Link className="text-link" href="/destination">
+            Explore the destination ↗
+          </Link>
+        )}
       </div>
       <div className="grid gap-5 md:grid-cols-2">
         {[
@@ -179,21 +181,21 @@ export function DestinationSection() {
           [
             "Malpaís",
             "Nature · Privacy · Ocean · Slow Living",
-            "/images/editorial/hero.webp",
+            "/images/stays/villa-jc-malpais-1.webp",
             "malpais",
           ],
         ].map(([title, sub, img, id]) => (
           <Link
             key={title}
             href={`/destination#${id}`}
-            className="group relative flex aspect-[4/5] max-h-[620px] flex-col justify-end overflow-hidden bg-black p-8 text-white"
+            className="group relative flex aspect-[4/5] md:aspect-auto md:h-[560px] flex-col justify-end overflow-hidden bg-black p-8 text-white"
           >
             <Image
               src={img}
               alt={
                 title === "Santa Teresa"
                   ? "Coastal view from a Koora villa"
-                  : "Tropical garden and open-air living, a slower coastal rhythm"
+                  : "Infinity pool and ocean view at Villa JC Malpaís"
               }
               fill
               sizes="(max-width:768px) 100vw, 50vw"

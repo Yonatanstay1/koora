@@ -26,6 +26,8 @@ if (!refreshToken) { console.log("no Beds24 key yet: nothing synced"); process.e
 const { token } = await get("/authentication/token", { refreshToken });
 
 let written = 0;
+const FROM = new URL("../data/live-from.json", import.meta.url);
+const cheapest = JSON.parse(readFileSync(FROM, "utf8"));
 for (const [slug, v] of Object.entries(map)) {
   if (!v.propertyId || !v.roomIds?.length) continue;
   try {
@@ -64,10 +66,13 @@ for (const [slug, v] of Object.entries(map)) {
       book: single && v.bookOnline ? { base: v.bookingBase || "https://beds24.com/booking2.php", propertyId: v.propertyId, roomId: v.roomIds[0] } : null,
     };
     writeFileSync(new URL(slug + ".json", OUT), JSON.stringify(file));
+    const open = free.map((d) => price[d]).filter((p) => p > 0);
+    if (open.length) cheapest[slug] = Math.round(Math.min(...open));
     written++;
     console.log(`${slug}: ${free.length} free nights, ${Object.keys(price).length} priced`);
   } catch (e) {
     console.log(`${slug}: skipped (${e.message})`);
   }
 }
+writeFileSync(FROM, JSON.stringify(cheapest, null, 2) + "\n");
 console.log(`synced ${written} villas`);

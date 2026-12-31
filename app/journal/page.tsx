@@ -11,7 +11,7 @@ export default function Page() {
         title="Koora Journal."
         description="A closer look at the homes, everyday details and life around us. Notes from Santa Teresa and Malpaís."
       />
-      <div className="container-koora flex flex-wrap gap-4 border-y border-line py-6 text-[11px] uppercase tracking-widest">
+      <div className="container-koora flex flex-wrap gap-4 border-y border-line py-6 text-xs uppercase tracking-widest">
         <span>Destination</span>
         <span>Homes</span>
         <span>People</span>

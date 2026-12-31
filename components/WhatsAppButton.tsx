@@ -28,6 +28,8 @@ export default function WhatsAppButton() {
     io.observe(el);
     return () => io.disconnect();
   }, [pathname]);
+  // The contact page already has its own WhatsApp buttons.
+  if (pathname.startsWith("/contact")) return null;
   const hidePhone = typing || panelInView;
   return (
     <a

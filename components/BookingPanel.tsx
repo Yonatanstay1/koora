@@ -91,7 +91,7 @@ export default function BookingPanel({ villa }: { villa: Villa }) {
               <>
                 ${villa.pricePerNight.toLocaleString()}{" "}
                 <span className="font-sans text-xs text-muted">
-                  USD / night, listed rate
+                  USD / night, lowest rate
                 </span>
               </>
             ) : (
@@ -314,7 +314,7 @@ export default function BookingPanel({ villa }: { villa: Villa }) {
               {villa.pricePerNight > 0 && (
                 <>
                   <span className="ml-1 text-xs text-muted">/ night</span>
-                  <p className="text-xs text-muted">Listed rate</p>
+                  <p className="text-xs text-muted">Lowest rate</p>
                 </>
               )}
             </div>

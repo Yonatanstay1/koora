@@ -2,7 +2,7 @@ import Link from "next/link";
 import PageIntro from "@/components/PageIntro";
 import { CONTACT } from "@/data/villas";
 export const metadata = {
-  title: "Koora — Santa Teresa y Malpaís",
+  title: "Villas en Santa Teresa y Malpaís",
   description:
     "Estancias, gestión de propiedades y desarrollo con un equipo local.",
 };
@@ -43,6 +43,9 @@ export default function Page() {
         >
           Hablemos por WhatsApp ↗
         </a>
+        <Link href="/villas" className="btn-ghost ml-0 mt-4 sm:ml-3">
+          Ver las casas ↗
+        </Link>
         <p className="mt-10 text-xs leading-6 text-muted">
           Esta es nuestra introducción en español. Las páginas detalladas están
           disponibles actualmente en inglés; puedes comunicarte con el equipo en

@@ -8,15 +8,15 @@ export const metadata: Metadata = {
 const faqs = [
   [
     "How do I book a stay?",
-    "Choose a home and send an inquiry with your preferred dates and group size. Our team confirms availability, the total price and booking terms. Sending an inquiry does not reserve a home.",
+    "Choose a home, pick your dates and tap “Request to book”. Our team confirms the dates, the total price and the booking terms with you. Nothing is charged and nothing is reserved until then.",
   ],
   [
     "Are the dates on the website live availability?",
-    "Availability is confirmed by our team. You can carry your preferred dates through the website and send them with your inquiry; the collection is filtered by group size and type of stay.",
+    "For most homes, yes: the calendar comes from our booking system and is updated during the day. A few homes show no calendar; send your dates and we will check them for you. Our team always confirms before anything is booked.",
   ],
   [
     "Is the displayed nightly rate the final price?",
-    "The displayed price is the published listing rate in US dollars. Your quote may vary by season, length of stay, fees and the configuration of the home. We will confirm the full price before you commit.",
+    "“Listed from” is the lowest nightly rate currently open, in US dollars. Choose your dates to see an estimated total for homes with a live calendar. Fees may apply; we confirm the full price before you commit.",
   ],
   [
     "What are the cancellation and payment terms?",

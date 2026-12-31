@@ -32,7 +32,7 @@ export default function Hero() {
           </p>
           <nav
             aria-label="Discover Koora"
-            className="flex flex-wrap gap-x-7 gap-y-3 text-[11px] uppercase tracking-[0.13em]"
+            className="flex flex-wrap gap-x-7 gap-y-3 text-xs uppercase tracking-[0.13em]"
           >
             <Link href="/villas">Stays ↗</Link>
             <Link href="/estate-management">Estate Management ↗</Link>

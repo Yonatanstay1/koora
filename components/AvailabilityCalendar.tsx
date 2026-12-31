@@ -30,7 +30,7 @@ export default function AvailabilityCalendar({
   onChange: (arrive: string, depart: string) => void;
 }) {
   const today = todayISO();
-  const [month, setMonth] = useState(monthStart(arrive || today));
+  const [month, setMonth] = useState(() => monthStart(arrive || [...free].filter((d) => d >= today).sort()[0] || today));
   const [hint, setHint] = useState("");
   const minMonth = monthStart(today);
   const maxMonth = monthStart(lastDay);
@@ -89,7 +89,7 @@ export default function AvailabilityCalendar({
           ›
         </button>
       </div>
-      <div className="mt-2 grid grid-cols-7 text-center text-[11px] text-muted">
+      <div className="mt-2 grid grid-cols-7 text-center text-xs text-muted">
         {WEEKDAYS.map((w) => (
           <span key={w} className="py-1">
             {w}
@@ -126,7 +126,7 @@ export default function AvailabilityCalendar({
           );
         })}
       </div>
-      <div className="mt-3 flex items-center gap-5 text-[11px] text-muted">
+      <div className="mt-3 flex items-center gap-5 text-xs text-muted">
         <span className="flex items-center gap-2">
           <span className="inline-block h-3 w-3 border border-ink" /> Available
         </span>

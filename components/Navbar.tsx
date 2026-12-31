@@ -84,14 +84,14 @@ export default function Navbar() {
                 key={l.href}
                 href={l.href}
                 aria-current={pathname === l.href ? "page" : undefined}
-                className="text-[10px] uppercase tracking-[0.06em] transition-opacity hover:opacity-65"
+                className="text-xs uppercase tracking-[0.06em] transition-opacity hover:opacity-65"
               >
                 {l.label}
               </Link>
             ))}
           </nav>
           <div className="flex items-center gap-4">
-            <div className="flex gap-2 text-[11px]">
+            <div className="flex gap-2 text-xs">
               <Link
                 href="/"
                 aria-current={pathname === "/es" ? undefined : "true"}

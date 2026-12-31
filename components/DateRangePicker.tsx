@@ -140,7 +140,7 @@ export default function DateRangePicker({
       <div key={first} id={"drp-" + first}>
         <p className={`text-center text-sm font-medium ${desk ? "" : "px-1 text-left text-base"}`}>{monthLabel(first)}</p>
         {desk && (
-          <div className="mt-4 grid grid-cols-7 text-center text-[11px] font-medium text-muted">
+          <div className="mt-4 grid grid-cols-7 text-center text-xs font-medium text-muted">
             {WEEKDAYS.map((w) => (
               <span key={w}>{w}</span>
             ))}
@@ -269,7 +269,7 @@ export default function DateRangePicker({
               <p className="font-display text-2xl leading-tight">{prompt}</p>
               <p className="mt-1 text-sm text-muted">{summary}</p>
             </div>
-            <div className="mt-4 grid grid-cols-7 border-b border-line px-3 pb-2 text-center text-[11px] font-medium text-muted">
+            <div className="mt-4 grid grid-cols-7 border-b border-line px-3 pb-2 text-center text-xs font-medium text-muted">
               {WEEKDAYS.map((w) => (
                 <span key={w}>{w}</span>
               ))}

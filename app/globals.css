@@ -51,7 +51,7 @@
     @apply inline-flex min-h-12 items-center justify-center gap-3 rounded-none bg-paper px-7 py-3.5 text-sm font-medium text-ink transition-colors hover:bg-white;
   }
   .eyebrow {
-    @apply text-[10px] font-semibold uppercase tracking-[0.22em] text-muted;
+    @apply text-xs font-semibold uppercase tracking-[0.16em] text-muted;
   }
   .display {
     @apply font-display text-display;

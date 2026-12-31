@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import Motion from "@/components/Motion";
+import { CONTACT } from "@/data/villas";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -29,6 +30,7 @@ export const metadata: Metadata = {
   },
   description:
     "Homes, hospitality, estate management and development in Santa Teresa and Malpaís. Discover Koora’s local perspective.",
+  alternates: { canonical: "./" },
   openGraph: {
     title: "Koora · Villas in Santa Teresa, Costa Rica",
     description: "Hand-picked homes in Santa Teresa & Malpaís. Choose your dates, see what's free and send a booking request.",
@@ -67,6 +69,22 @@ export default function RootLayout({
         <Footer />
         <WhatsAppButton />
         <Motion />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "LodgingBusiness",
+              name: "Koora",
+              url: "https://koorarentals.com/",
+              image: "https://koorarentals.com/og/koora.jpg",
+              email: CONTACT.email,
+              telephone: CONTACT.phone1,
+              address: { "@type": "PostalAddress", addressLocality: "Santa Teresa", addressRegion: "Puntarenas", addressCountry: "CR" },
+              sameAs: [CONTACT.instagram, CONTACT.facebook],
+            }),
+          }}
+        />
       </body>
     </html>
   );

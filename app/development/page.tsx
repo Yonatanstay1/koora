@@ -18,7 +18,7 @@ export default function Page() {
         description="Bring your vision to a team that understands the place around it. From planning and construction to the finishing details, start a conversation about what you want to create."
         image="/images/stays/casa-la-onda-ultra-suite-6.webp"
       />
-      <p className="container-koora pt-3 text-[11px] text-muted">
+      <p className="container-koora pt-3 text-xs text-muted">
         Architecture in the Koora stays collection.
       </p>
       <section className="container-koora py-20">

@@ -15,7 +15,7 @@ export default function Page() {
         title="Life at your own pace."
         description="Two coastal rhythms, one local perspective. Discover Santa Teresa and Malpaís through the places, people and everyday moments that make them feel like home."
       />
-      <DestinationSection />
+      <DestinationSection here />
       <section className="container-koora grid gap-12 pb-20 md:grid-cols-2">
         <div id="santa-teresa">
           <p className="eyebrow">Surf · Restaurants · Energy · Sunset</p>
@@ -37,8 +37,8 @@ export default function Page() {
             exploring Malpaís and finding a base that suits the way you want to
             spend your time.
           </p>
-          <Link className="text-link mt-6" href="/contact">
-            Ask about Malpaís ↗
+          <Link className="text-link mt-6" href="/villas?city=malpais">
+            Find a stay in Malpaís ↗
           </Link>
         </div>
       </section>

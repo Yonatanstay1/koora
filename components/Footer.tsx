@@ -27,6 +27,7 @@ export default function Footer() {
                 {label}
               </Link>
             ))}
+            <Link href="/faq">Questions</Link>
           </nav>
           <div className="space-y-4 text-xs">
             <p className="uppercase tracking-widest text-white/60">Contact</p>
@@ -88,7 +89,7 @@ export default function Footer() {
             </div>
           </div>
         </div>
-        <div className="mt-16 flex flex-wrap justify-between gap-5 border-t border-white/20 pt-6 text-[11px] text-white/65">
+        <div className="mt-16 flex flex-wrap justify-between gap-5 border-t border-white/20 pt-6 text-xs text-white/65">
           <p>© {new Date().getFullYear()} Koora</p>
           <div className="flex gap-6">
             <Link href="/privacy">Privacy</Link>

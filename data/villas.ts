@@ -1,3 +1,4 @@
+import liveFrom from "./live-from.json";
 export type City = "santa-teresa" | "malpais";
 
 export interface Villa {
@@ -703,7 +704,12 @@ const HIDDEN = new Set([
   "la-kasbah-guest-house",
   "santa-teresa-tree-house-4",
 ]);
-export const VILLAS: Villa[] = ALL_VILLAS.filter((v) => !HIDDEN.has(v.slug));
+// "Listed from" = the cheapest free night in Beds24, refreshed by scripts/beds24-sync.mjs before each build.
+const FROM: Record<string, number> = liveFrom;
+export const VILLAS: Villa[] = ALL_VILLAS.filter((v) => !HIDDEN.has(v.slug)).map((v) => ({
+  ...v,
+  pricePerNight: FROM[v.slug] || v.pricePerNight,
+}));
 
 export const CONTACT = {
   phone1: "+506 8512 5020",

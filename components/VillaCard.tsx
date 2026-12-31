@@ -28,7 +28,7 @@ export default function VillaCard({
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
         />
-        <span className="absolute left-4 top-4 rounded-full bg-paper/95 px-3 py-1.5 text-[10px] tracking-wide">
+        <span className="absolute left-4 top-4 rounded-full bg-paper/95 px-3 py-1.5 text-xs tracking-wide">
           {villa.tourUrl ? "360° TOUR" : villa.bestFor[0]}
         </span>
         <span className="absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-paper text-ink">
@@ -61,7 +61,7 @@ export default function VillaCard({
           {stay ? (
             <>
               <p className="text-xs text-muted">
-                <span className="mr-1 inline-block rounded-full bg-ink px-2 py-0.5 text-[11px] text-white">Free</span>
+                <span className="mr-1 inline-block rounded-full bg-ink px-2 py-0.5 text-xs text-white">Free</span>
                 {stay.total ? (
                   <>
                     <span className="text-base font-medium text-ink">{stay.total}</span> · {stay.nights}{" "}
@@ -71,7 +71,7 @@ export default function VillaCard({
                   "Price from our team"
                 )}
               </p>
-              <span className="text-[10px] text-muted">USD · estimated</span>
+              <span className="text-xs text-muted">USD · estimated</span>
             </>
           ) : (
           <>
@@ -88,7 +88,7 @@ export default function VillaCard({
               <span className="text-base font-medium text-ink">Price on request</span>
             )}
           </p>
-          <span className="text-[10px] text-muted">
+          <span className="text-xs text-muted">
             {villa.pricePerNight > 0 ? "USD · dates confirmed by team" : "Dates confirmed by team"}
           </span>
           </>

@@ -304,9 +304,10 @@ export default function ContactForm() {
         {busy ? "Saving your inquiry…" : whatsappOnly ? "Continue on WhatsApp" : "Send inquiry"}
         <Icon name="arrow" className="h-4 w-4" />
       </button>
-      <p className="mt-3 text-center text-[11px] text-muted">
+      <p className="mt-3 text-center text-xs text-muted">
         {whatsappOnly ? "Opens a draft in WhatsApp. Review it and tap send to contact Koora." : "No payment required to send an inquiry."}
       </p>
+      {!whatsappOnly && (
       <div className="mt-6 border-t border-line pt-5 text-center">
         <a
           href={whatsapp}
@@ -316,10 +317,11 @@ export default function ContactForm() {
         >
           Prefer WhatsApp? Send these details ↗
         </a>
-        <p className="mt-2 text-[11px] leading-5 text-muted">
+        <p className="mt-2 text-xs leading-5 text-muted">
           Opens a draft in WhatsApp. Tap send there to contact Koora.
         </p>
       </div>
+      )}
     </form>
   );
 }
