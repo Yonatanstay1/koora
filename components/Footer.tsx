@@ -81,7 +81,7 @@ export default function Footer() {
             >
               Facebook ↗
             </a>
-            <LangSwitch className="-ml-1.5 pt-2" />
+            <LangSwitch className="mt-2" />
           </div>
         </div>
         <div className="mt-16 flex flex-wrap justify-between gap-5 border-t border-white/20 pt-6 text-xs text-white/65">
