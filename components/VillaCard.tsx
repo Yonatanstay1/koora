@@ -76,14 +76,20 @@ export default function VillaCard({
           ) : (
           <>
           <p className="text-xs text-muted">
-            Listed from{" "}
-            <span className="text-base font-medium text-ink">
-              ${villa.pricePerNight.toLocaleString()}
-            </span>{" "}
-            / night
+            {villa.pricePerNight > 0 ? (
+              <>
+                Listed from{" "}
+                <span className="text-base font-medium text-ink">
+                  ${villa.pricePerNight.toLocaleString()}
+                </span>{" "}
+                / night
+              </>
+            ) : (
+              <span className="text-base font-medium text-ink">Price on request</span>
+            )}
           </p>
           <span className="text-[10px] text-muted">
-            USD · dates confirmed by team
+            {villa.pricePerNight > 0 ? "USD · dates confirmed by team" : "Dates confirmed by team"}
           </span>
           </>
           )}

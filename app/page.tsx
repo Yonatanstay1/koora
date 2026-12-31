@@ -17,9 +17,9 @@ import Image from "next/image";
 import { CONTACT, VILLAS } from "@/data/villas";
 export default function HomePage() {
   const featured = [
+    "casa-la-onda-ultra-suite",
     "pacific-surfshack",
     "casa-ficus",
-    "santa-teresa-tree-house-1",
   ].map((slug) => VILLAS.find((v) => v.slug === slug)!);
   return (
     <>

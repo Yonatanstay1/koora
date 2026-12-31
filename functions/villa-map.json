@@ -15,8 +15,10 @@
     "roomIds": []
   },
   "casa-la-onda-ultra-suite": {
-    "propertyId": null,
-    "roomIds": []
+    "propertyId": 377509,
+    "roomIds": [
+      776641
+    ]
   },
   "casa-loma": {
     "propertyId": null,

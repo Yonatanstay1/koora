@@ -87,10 +87,16 @@ export default function BookingPanel({ villa }: { villa: Villa }) {
         <div className="rounded-2xl border border-line bg-white p-6 lg:sticky lg:top-28 lg:p-8">
           <p className="eyebrow">Make yourself at home</p>
           <p className="mt-3 font-display text-4xl">
-            ${villa.pricePerNight.toLocaleString()}{" "}
-            <span className="font-sans text-xs text-muted">
-              USD / night, listed rate
-            </span>
+            {villa.pricePerNight > 0 ? (
+              <>
+                ${villa.pricePerNight.toLocaleString()}{" "}
+                <span className="font-sans text-xs text-muted">
+                  USD / night, listed rate
+                </span>
+              </>
+            ) : (
+              "Price on request"
+            )}
           </p>
           <p className="mt-3 text-xs leading-6 text-muted">
             Rates vary by season. We’ll confirm availability, fees and the full
@@ -303,10 +309,14 @@ export default function BookingPanel({ villa }: { villa: Villa }) {
           ) : (
             <div>
               <span className="font-display text-2xl">
-                ${villa.pricePerNight.toLocaleString()}
+                {villa.pricePerNight > 0 ? `$${villa.pricePerNight.toLocaleString()}` : "Price on request"}
               </span>
-              <span className="ml-1 text-xs text-muted">/ night</span>
-              <p className="text-xs text-muted">Listed rate</p>
+              {villa.pricePerNight > 0 && (
+                <>
+                  <span className="ml-1 text-xs text-muted">/ night</span>
+                  <p className="text-xs text-muted">Listed rate</p>
+                </>
+              )}
             </div>
           )}
           <a
