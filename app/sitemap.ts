@@ -12,12 +12,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/destination",
     "/journal",
     "/terms",
-    "/es",
     ...JOURNAL.map((j) => "/journal/" + j.slug),
     "/about",
     "/faq",
     "/contact",
     "/privacy",
     ...VILLAS.map((v) => "/villas/" + v.slug),
-  ].map((path) => ({ url: base + path + "/" }));
+  ].flatMap((path) => {
+    const en = base + path + "/", es = base + "/es" + path + "/";
+    const alternates = { languages: { en, es } };
+    return [{ url: en, alternates }, { url: es, alternates }];
+  });
 }

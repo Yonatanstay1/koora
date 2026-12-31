@@ -41,6 +41,8 @@ jobs:
           BEDS24_REFRESH_TOKEN: ${{ secrets.BEDS24_REFRESH_TOKEN }}
       - run: npm run build
       - run: node scripts/prefix-assets.mjs
+      - name: Spanish site (/es)
+        run: scripts/build-es.sh
       - name: Custom domain file
         if: vars.CUSTOM_DOMAIN != ''
         run: echo "${{ vars.CUSTOM_DOMAIN }}" > out/CNAME

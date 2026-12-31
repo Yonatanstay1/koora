@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CONTACT } from "@/data/villas";
+import LangSwitch from "./LangSwitch";
 import { NAV, SITE } from "@/data/site";
 export default function Footer() {
   return (
@@ -80,13 +81,7 @@ export default function Footer() {
             >
               Facebook ↗
             </a>
-            <div className="flex gap-3 pt-5">
-              <Link href="/">EN</Link>
-              <span>|</span>
-              <Link href="/es" hrefLang="es">
-                ES
-              </Link>
-            </div>
+            <LangSwitch className="-ml-1.5 pt-2" />
           </div>
         </div>
         <div className="mt-16 flex flex-wrap justify-between gap-5 border-t border-white/20 pt-6 text-xs text-white/65">

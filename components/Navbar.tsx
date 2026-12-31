@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import Icon from "./Icon";
+import LangSwitch from "./LangSwitch";
 import { NAV } from "@/data/site";
 const LINKS = NAV.map(([href, label]) => ({ href, label }));
 export default function Navbar() {
@@ -91,23 +92,7 @@ export default function Navbar() {
             ))}
           </nav>
           <div className="flex items-center gap-4">
-            <div className="flex gap-2 text-xs">
-              <Link
-                href="/"
-                aria-current={pathname === "/es" ? undefined : "true"}
-              >
-                EN
-              </Link>
-              <span aria-hidden="true">|</span>
-              <Link
-                href="/es"
-                hrefLang="es"
-                aria-current={pathname === "/es" ? "true" : undefined}
-                aria-label="Información en español"
-              >
-                ES
-              </Link>
-            </div>
+            <LangSwitch />
             <button
               ref={menuButton}
               aria-label={open ? "Close menu" : "Open menu"}
