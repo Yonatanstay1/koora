@@ -49,6 +49,12 @@ for (const [slug, v] of Object.entries(map)) {
       if (priced) price[d] = Math.round(sum * 100) / 100;
       if (min > 1) minStay[d] = min;
     }
+    // Nothing open AND no price at all = the calendar is not filled in Beds24 yet (not "fully booked").
+    // Write no file, so guests can still send a request and the office confirms the dates.
+    if (!free.length && !Object.keys(price).length) {
+      console.log(`${slug}: empty in Beds24 (availability rooms ${(av.data || []).length}, calendar rooms ${(cal.data || []).length}), request flow kept`);
+      continue;
+    }
     const single = v.roomIds.length === 1;
     const file = {
       updated: new Date().toISOString(),
